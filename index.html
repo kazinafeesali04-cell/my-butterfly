@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>my butterfly 🦋 — it's for youhh</title>
+  <style>
+    :root{
+      --bg1:#0f172a; --bg2:#2b1055; --accent:#ff77b9;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{
+      display:flex;align-items:center;justify-content:center;
+      background: radial-gradient(circle at 10% 20%, rgba(255,122,182,0.06), transparent 10%),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      color: #fff; overflow:hidden;
+    }
+
+    .card{
+      width:100%;max-width:920px;padding:28px;text-align:center;
+      border-radius:18px; backdrop-filter: blur(6px) saturate(140%);
+    }
+
+    .butterfly{
+      font-size:clamp(48px,14vw,120px);
+      display:inline-block;
+      transform-origin:center;
+      animation: flutter 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 8px 30px rgba(0,0,0,0.5));
+    }
+    @keyframes flutter{
+      0% { transform: translateY(0) rotate(-6deg) scale(1); }
+      50%{ transform: translateY(-8px) rotate(6deg) scale(1.02); }
+      100%{ transform: translateY(0) rotate(-6deg) scale(1); }
+    }
+
+    h1{
+      font-size:clamp(20px,6vw,44px);
+      margin:12px 0 6px 0;
+      letter-spacing:1px;
+      font-weight:800;
+      line-height:1;
+    }
+
+    .sub{
+      font-size:clamp(14px,2.8vw,20px);
+      opacity:0.95;
+      margin-bottom:18px;
+      font-weight:600;
+    }
+
+    .footer{
+      margin-top:22px;font-size:14px;opacity:0.9;
+    }
+
+    .controls{ display:flex; gap:12px; align-items:center; justify-content:center; margin-top:14px; }
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#ffb3d9);
+      border:none;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;color:#081226;
+      box-shadow:0 8px 28px rgba(255,122,182,0.12);
+    }
+    .hint{ font-size:13px; opacity:0.85; }
+
+    /* floating tiny hearts */
+    .heart{
+      position:fixed; left:10%; bottom:4%;
+      font-size:18px; opacity:0.06; animation: rise 6s linear infinite;
+    }
+    @keyframes rise{
+      0%{ transform: translateY(0) scale(1); opacity:0.06; }
+      100%{ transform: translateY(-110vh) scale(1.2); opacity:0; }
+    }
+
+    @media(max-width:420px){
+      .card{padding:16px}
+      .butterfly{font-size:72px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="My butterfly love page">
+    <div class="butterfly" aria-hidden="true">🦋</div>
+    <h1>my butterfly 🦋 — it's for youhh</h1>
+    <div class="sub">😘😁</div>
+
+    <div class="controls">
+      <button id="play" class="btn">Play ❤️</button>
+      <button id="pause" class="btn" style="display:none">Pause ✨</button>
+      <div class="hint">Tap to play / pause music</div>
+    </div>
+
+    <div class="footer">For you • with love</div>
+  </div>
+
+  <!-- optional background music: replace with your own file if you want -->
+  <audio id="audio" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <div class="heart" aria-hidden="true">❤️</div>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('play');
+    const pauseBtn = document.getElementById('pause');
+
+    playBtn.addEventListener('click', async () => {
+      try {
+        await audio.play();
+        playBtn.style.display = 'none';
+        pauseBtn.style.display = 'inline-block';
+      } catch(e){ alert('Your browser blocked autoplay — tap again to allow sound.'); }
+    });
+    pauseBtn.addEventListener('click', () => {
+      audio.pause();
+      pauseBtn.style.display = 'none';
+      playBtn.style.display = 'inline-block';
+    });
+
+    // try to play once on first interaction (helps some mobile browsers)
+    function tryPlayOnce(){ audio.play().catch(()=>{}); window.removeEventListener('touchstart', tryPlayOnce); }
+    window.addEventListener('touchstart', tryPlayOnce, {passive:true});
+  </script>
+</body>
+</html>
